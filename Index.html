@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bivek Documentation Hub</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .tab {
+            flex: 1;
+            padding: 15px;
+            background: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        .tab:hover {
+            background: #667eea;
+            color: white;
+        }
+        .tab.active {
+            background: #667eea;
+            color: white;
+        }
+        .content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .section {
+            display: none;
+        }
+        .section.active {
+            display: block;
+        }
+        .class {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+        .class-title {
+            font-size: 24px;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        .member {
+            margin: 15px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 3px;
+        }
+        .member-name {
+            font-family: monospace;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .member-desc {
+            color: #555;
+            margin-top: 5px;
+            line-height: 1.6;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            background: #667eea;
+            color: white;
+            font-size: 11px;
+            border-radius: 3px;
+            margin-right: 5px;
+        }
+        .search {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📚 Bivek Documentation Hub</h1>
+        <p>BOOSE Drawing System - Complete Documentation</p>
+        <p style="font-size: 14px; margin-top: 10px;">Created by Bivek Sah © 2025</p>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" onclick="showTab('api')">📖 API Documentation</button>
+        <button class="tab" onclick="showTab('tests')">🧪 Unit Testing</button>
+    </div>
+
+    <div class="content">
+        <input type="text" class="search" placeholder="🔍 Search documentation..." onkeyup="search()">
+
+        <!-- API DOCUMENTATION -->
+        <div id="api" class="section active">
+            <div class="class">
+                <div class="class-title">AppCanvas</div>
+                <div class="member-desc">AppCanvas implementation with DryRun support. Supports: pen r g b | circle radius [filled]. Created by Bivek Sah - © 2025</div>
+                
+                <div class="member">
+                    <span class="badge">Property</span>
+                    <span class="member-name">DryRun</span>
+                    <div class="member-desc">DryRun mode - when true, commands are validated but not drawn. Used for syntax checking.</div>
+                </div>
+                
+                <div class="member">
+                    <span class="badge">Method</span>
+                    <span class="member-name">MoveTo(int x, int y)</span>
+                    <div class="member-desc">Moves the drawing cursor to the specified position without drawing.</div>
+                </div>
+                
+                <div class="member">
+                    <span class="badge">Method</span>
+                    <span class="member-name">DrawTo(int x, int y)</span>
+                    <div class="member-desc">Draws a line from the current position to the specified position.</div>
+                </div>
+                
+                <div class="member">
+                    <span class="badge">Method</span>
+                    <span class="member-name">Circle(int radius, bool filled)</span>
+                    <div class="member-desc">Draws a circle at the current cursor position.</div>
+                </div>
+                
+                <div class="member">
+                    <span class="badge">Method</span>
+                    <span class="member-name">Rect(int width, int height, bool filled)</span>
+                    <div class="member-desc">Draws a rectangle at the current cursor position.</div>
+                </div>
+                
+                <div class="member">
+                    <span class="badge">Method</span>
+                    <span class="member-name">Tri(int width, int height)</span>
+                    <div class="member-desc">Draws a triangle at the current cursor position.</div>
+                </div>
+            </div>
+
+            <div class="class">
+                <div class="class-title">CommandCircle</div>
+                <div class="member-desc">Implements the 'circle' command. Syntax: circle radius [filled]</div>
+                
+                <div class="member">
+                    <span class="badge">Method</span>
+                    <span class="member-name">Set(StoredProgram, string)</span>
+                    <div class="member-desc">Sets up the command with program context and parameters.</div>
+                </div>
+                
+                <div class="member">
+                    <span class="badge">Method</span>
+                    <span class="member-name">Execute()</span>
+                    <div class="member-desc">Executes the circle drawing command on the canvas.</div>
+                </div>
+            </div>
+
+            <div class="class">
+                <div class="class-title">CommandDrawTo</div>
+                <div class="member-desc">Command for drawing a line. Syntax: drawto x y</div>
+                
+                <div class="member">
+                    <span class="badge">Method</span>
+                    <span class="member-name">Execute()</span>
+                    <div class="member-desc">Draws a line from current cursor position to specified coordinates.</div>
+                </div>
+            </div>
+
+            <div class="class">
+                <div class="class-title">CommandMoveTo</div>
+                <div class="member-desc">Command for moving cursor without drawing. Syntax: moveto x y</div>
+                
+                <div class="member">
+                    <span class="badge">Method</span>
+                    <span class="member-name">Execute()</span>
+                    <div class="member-desc">Moves the cursor to specified coordinates without drawing.</div>
+                </div>
+            </div>
+
+            <div class="class">
+                <div class="class-title">CommandPen</div>
+                <div class="member-desc">Command for setting pen color. Syntax: pen red green blue (0-255)</div>
+                
+                <div class="member">
+                    <span class="badge">Method</span>
+                    <span class="member-name">Execute()</span>
+                    <div class="member-desc">Sets the current drawing color to specified RGB values.</div>
+                </div>
+            </div>
+
+            <div class="class">
+                <div class="class-title">CommandRect</div>
+                <div class="member-desc">Command for drawing rectangles. Syntax: rect width height [filled]</div>
+                
+                <div class="member">
+                    <span class="badge">Method</span>
+                    <span class="member-name">Execute()</span>
+                    <div class="member-desc">Draws a rectangle with the compiled width, height, and fill setting.</div>
+                </div>
+            </div>
+
+            <div class="class">
+                <div class="class-title">CommandTriangle</div>
+                <div class="member-desc">Command for drawing triangles. Syntax: tri width height</div>
+                
+                <div class="member">
+                    <span class="badge">Method</span>
+                    <span class="member-name">Execute()</span>
+                    <div class="member-desc">Draws a triangle with the compiled width and height values.</div>
+                </div>
+            </div>
+
+            <div class="class">
+                <div class="class-title">BivekCommandFactory</div>
+                <div class="member-desc">Custom command factory for creating BOOSE drawing commands. Student ID: 77466872</div>
+                
+                <div class="member">
+                    <span class="badge">Method</span>
+                    <span class="member-name">MakeCommand(string commandType)</span>
+                    <div class="member-desc">Creates command objects based on command type string. Supports: pen, circle, rect, tri, moveto, drawto.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- UNIT TESTING -->
+        <div id="tests" class="section">
+            <div class="class">
+                <div class="class-title">CommandDrawToTests</div>
+                <div class="member-desc">Comprehensive unit tests for CommandDrawTo class. Verifies parameter validation, cursor movement, and line drawing.</div>
+                
+                <div class="member">
+                    <span class="badge">Test</span>
+                    <span class="member-name">Set_SingleParameter_ThrowsCommandException()</span>
+                    <div class="member-desc">Verifies that passing only one parameter throws a CommandException.</div>
+                </div>
+                
+                <div class="member">
+                    <span class="badge">Test</span>
+                    <span class="member-name">Execute_ValidDrawTo_MovesCursorAndDrawsLine()</span>
+                    <div class="member-desc">Tests valid 'drawto' command with comma-separated coordinates. Verifies cursor movement and line drawing.</div>
+                </div>
+                
+                <div class="member">
+                    <span class="badge">Test</span>
+                    <span class="member-name">Execute_DrawTo_WithSpaces_Works()</span>
+                    <div class="member-desc">Verifies that space-separated coordinates work the same as comma-separated.</div>
+                </div>
+                
+                <div class="member">
+                    <span class="badge">Test</span>
+                    <span class="member-name">Execute_MultipleDrawTo_ChainedLines_Success()</span>
+                    <div class="member-desc">Tests multiple consecutive drawto commands to verify line chaining.</div>
+                </div>
+            </div>
+
+            <div class="class">
+                <div class="class-title">CommandMoveToTests</div>
+                <div class="member-desc">Unit tests for CommandMoveTo class. Verifies parameter validation and cursor movement.</div>
+                
+                <div class="member">
+                    <span class="badge">Test</span>
+                    <span class="member-name">Set_With_Single_Parameter_Throws_CommandException()</span>
+                    <div class="member-desc">Tests that providing only one coordinate parameter throws an exception.</div>
+                </div>
+                
+                <div class="member">
+                    <span class="badge">Test</span>
+                    <span class="member-name">Execute_MoveTo_100_100_Successfully_Moves_Cursor()</span>
+                    <div class="member-desc">Tests valid 'moveto' command. Verifies cursor position is updated correctly.</div>
+                </div>
+                
+                <div class="member">
+                    <span class="badge">Test</span>
+                    <span class="member-name">Execute_MoveTo_With_Negative_Coordinates_Success()</span>
+                    <div class="member-desc">Tests moveto with negative coordinates for off-screen positioning.</div>
+                </div>
+            </div>
+
+            <div class="class">
+                <div class="class-title">SimpleDrawingIntegrationTests</div>
+                <div class="member-desc">Integration test that verifies the complete drawing pipeline by combining MoveTo and DrawTo commands.</div>
+                
+                <div class="member">
+                    <span class="badge">Test</span>
+                    <span class="member-name">Draw_SimpleShape_With_MoveTo_And_DrawTo_Works()</span>
+                    <div class="member-desc">Draws a complete red square using moveto and drawto commands. Acts as a "smoke test" for the entire BOOSE drawing system.</div>
+                </div>
+            </div>
+
+            <div class="class">
+                <div class="class-title">ShapeDrawingTests</div>
+                <div class="member-desc">Integration-style tests for shape-drawing commands: Circle, Rect, and Tri. Verifies actual pixel output.</div>
+                
+                <div class="member">
+                    <span class="badge">Test</span>
+                    <span class="member-name">Circle_Command_Draws_Visible_Circle()</span>
+                    <div class="member-desc">Tests 'circle' command with filled option. Verifies blue pixels appear within expected radius.</div>
+                </div>
+                
+                <div class="member">
+                    <span class="badge">Test</span>
+                    <span class="member-name">Rect_Command_Draws_Visible_Rectangle()</span>
+                    <div class="member-desc">Tests 'rect' command with both outline and filled modes.</div>
+                </div>
+                
+                <div class="member">
+                    <span class="badge">Test</span>
+                    <span class="member-name">Tri_Command_Draws_Visible_Triangle()</span>
+                    <div class="member-desc">Tests 'tri' command by drawing a downward-pointing green triangle.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function search() {
+            const input = document.querySelector('.search').value.toLowerCase();
+            document.querySelectorAll('.class').forEach(cls => {
+                const text = cls.textContent.toLowerCase();
+                cls.style.display = text.includes(input) ? 'block' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
